@@ -1,178 +1,108 @@
 Well Attribution License
-Version 1.0 (WAL-1.0) | English text
+版本 1.0（WAL-1.0）｜中文正式文本
 SPDX-License-Identifier: LicenseRef-WAL-1.0
 
-Well Launcher (Well 启动器)
+Well Launcher（Well 启动器）
 Copyright (c) 2026 上海瓦维科技有限公司
 
-IMPORTANT NOTICE: The free license requires attribution under Section 2, including
-for personal and internal use. Waiving or changing attribution requires prior
-written commercial authorization and payment. Please read Sections 5 (termination
-and cure), 6 (warranty disclaimer and limitation of liability) and 7 (governing
-law and jurisdiction) carefully.
+重要提示：免费授权以履行第二条规定的署名义务为条件，个人使用和内部使用亦不例外。
+免除或变更署名须事先取得书面商业授权并付费。请特别阅读第五条（终止与补救）、
+第六条（无担保与责任限制）和第七条（法律适用与管辖）。
 
-"Licensor" means 上海瓦维科技有限公司. "You" means the individual or organization
-exercising rights under this License. "Software" means the source code, compiled
-artifacts and accompanying materials of Well Launcher (Well 启动器) released by
-the Licensor under this License. Section 4 governs third-party materials.
+本许可证所称“许可方”为上海瓦维科技有限公司，“您”为行使本许可证项下权利的
+个人或组织。“本软件”指许可方依据本许可证发布的 Well Launcher（Well 启动器）
+源代码、编译产物及随附资料，第三方材料依第四条处理。
 
-By relying on this License to exercise rights that legally require the Licensor's
-permission, you accept this License. If you disagree, do not exercise those rights
-under this License. This License does not restrict acts that applicable law allows
-without permission.
+您行使依法须经许可方许可且以本许可证为依据的权利，即表示接受本许可证。
+如不同意，请勿依据本许可证行使该等权利。本许可证不限制您依法无需许可即可实施的行为。
 
-1. Free license with attribution
+第一条　免费署名授权
 
-1.1 Subject to your compliance with this License, the Licensor grants you a
-worldwide, non-exclusive, royalty-free license for the statutory term of the
-relevant rights to use, install, run, copy, modify, adapt, translate, compile,
-integrate and distribute all or part of the Software for any lawful purpose.
-This includes making original and modified versions and derivative works
-available to the public over information networks.
+1. 在您遵守本许可证的条件下，许可方在相关权利的法定保护期内，向您授予全球范围、
+   非独占、免费的许可，允许您为任何合法目的使用、安装、运行、复制、修改、改编、
+   翻译、编译、集成和分发本软件的全部或部分，包括通过信息网络向公众提供原版、
+   修改版和衍生版本。
+2. 您可以商业使用、二次开发、收费销售、以闭源形式分发，或将本软件集成至其他
+   商业产品中。您可以更改软件名称、图标、界面、功能及源代码，但须遵守第二条。
+   本许可证不要求您公开或提供源代码，包括修改后的源代码。
+3. 本授权不限制行业、使用人数或部署规模。符合本许可证的商业使用无需支付授权费。
+4. 接收者可直接依据本许可证取得许可方对本软件的免费授权。您可为自己享有权利的
+   部分另订条款，但不得据此免除本许可证对本软件规定的义务。
 
-1.2 You may use the Software commercially, develop it further, sell copies,
-distribute it in closed-source form and integrate it into other commercial
-products. You may change its name, icons, interface, functionality and source
-code, subject to Section 2. This License does not require you to publish or
-provide source code, including modified source code.
+第二条　强制署名
 
-1.3 There are no restrictions on industry, number of users or deployment scale.
-Commercial use that complies with this License requires no license fee.
-
-1.4 Recipients may obtain the free license to the Software directly from the
-Licensor under these terms. You may set separate terms for portions in which
-you hold rights, but those terms cannot waive obligations under this License
-with respect to the Software.
-
-2. Mandatory attribution
-
-2.1 You must retain the following original copyright notice and the full text
-of this License. Whenever you distribute the Software, a modified version, a
-derivative work or a product incorporating the Software, you must include both
-the notice and the full license text in a form accessible to recipients.
-This also applies to binary-only distributions.
+1. 您须保留以下原始版权声明及本许可证全文。每次分发本软件、修改版、衍生版本
+   或集成本软件的产品时，均须随附该声明和本许可证全文，并确保接收者可查阅。
+   此项义务同样适用于仅分发二进制文件的情形。
 
    Copyright (c) 2026 上海瓦维科技有限公司
 
-2.2 The original version, all modified versions, derivative works and products
-incorporating all or part of the Software must prominently display the following
-attribution in full, exactly as written, where users can clearly see it:
+2. 原版、所有修改版、衍生版本及集成本软件全部或部分的产品，均须在用户可见的
+   显著位置完整、清晰、原样展示以下署名：
 
    Powered by 上海瓦维科技有限公司
 
-2.3 Software with a graphical interface must display the attribution on the
-main screen, startup screen or another clearly visible fixed location. Programs
-without a graphical interface must display it prominently in command-line help,
-version information or relevant product documentation. Retaining the copyright
-notice or license text alone does not satisfy this display requirement.
+3. 有图形界面的软件须在主界面、启动界面或其他明显可见的固定位置展示署名。
+   无图形界面的程序须在命令行帮助、版本信息或相关产品文档中显著展示署名。
+   仅保留版权声明或许可证文本不能替代本款要求的展示。
+4. 不得删除、隐藏、遮挡、篡改署名，将其缩小至难以辨认，或以任何技术手段降低
+   其可见性。未经第三条规定的书面商业授权并付费，不得以简称、译名或其他文字
+   替代指定署名，亦不得以任何形式规避署名义务。
+5. 本条适用于个人使用、企业及其他组织内部使用、免费产品和商业产品，无论是否
+   对外分发。使用或分发前，您须确保相应版本符合本条要求。
 
-2.4 You must not remove, hide, obscure or alter the attribution, reduce it to
-a size that is difficult to read or use any technical means to reduce its
-visibility. Without written commercial authorization and payment under Section 3,
-you must not substitute an abbreviation, translation or other wording for the
-specified attribution or otherwise circumvent the attribution requirements.
+第三条　付费免署名授权
 
-2.5 This section applies to personal use, internal use by businesses and other
-organizations, free products and commercial products, whether or not distributed
-externally. You must ensure compliance before use or distribution.
+1. 如需移除、替换、隐藏、修改指定署名或以其他方式免除或变更署名义务，您须在
+   实施前与许可方另行签订书面商业授权协议，取得相应书面授权并支付约定费用。
+2. 商业授权可包括品牌定制、OEM、白标及其他方式。价格、期限、使用范围、获准
+   免除或变更的义务及其他权利义务由双方在商业授权协议中约定。
+3. 在商业授权生效期间及约定范围内，商业授权协议的特别约定优先适用。未明确
+   免除或变更的义务仍须履行。仅获准移除展示署名，不当然免除保留版权声明和
+   许可证全文的义务。商业授权不转让著作权或其他知识产权。
 
-3. Paid commercial license for attribution waivers
+第四条　知识产权与第三方材料
 
-3.1 Before removing, replacing, hiding or modifying the specified attribution
-or otherwise waiving or varying attribution requirements, you must enter into
-a separate written commercial license agreement with the Licensor, obtain the
-applicable written authorization and pay the agreed fees.
+1. 原始软件的著作权及相关知识产权归上海瓦维科技有限公司所有。二次开发者依法
+   享有其独立新增代码的相关权利。任何人不得虚假声明原始软件的作者或权利归属。
+2. 除履行署名义务所必需的使用外，本许可证不授予任何商标、商号或品牌使用权。
+   不得明示或暗示许可方对修改版、衍生版本或集成产品给予认可、担保或背书。
+3. 第三方依赖及其他第三方材料仍受各自许可证约束。您须另行遵守相关条款。
+   本许可证不改变该等条款，亦不授予许可方无权授予的权利。
 
-3.2 Commercial arrangements may include custom branding, OEM, white-label and
-other licensing options. The parties will specify pricing, term, scope of use,
-permitted waivers or changes and other rights and obligations in the agreement.
+第五条　违约、授权终止与补救
 
-3.3 The specific terms of that agreement prevail within its effective term and
-scope. Obligations not expressly waived or changed remain in force. Permission
-to remove the displayed attribution alone does not waive the duty to retain the
-copyright notice and full license text. A commercial license transfers no
-copyright or other intellectual property rights.
+1. 您违反本许可证任一条款时，第一条的免费授权自违约之时自动终止。您须立即
+   停止依赖该授权的行为，停止分发不合规版本并采取补救措施。为纠正违约，
+   许可方仅允许您进行必要的复制、修改、测试及向既有接收者提供合规更新。
+2. 首次违约的，如您自知悉违约或收到许可方违约通知之日（以较早者为准）起
+   30 个自然日内完全纠正违约，免费授权自纠正完成之时自动恢复。补救措施包括
+   恢复应有声明、许可证及署名，纠正您控制范围内的不合规副本，并在已分发
+   不合规版本时采取合理措施通知接收者并向其提供合规版本。
+3. 逾期未完全纠正或再次违约的，免费授权仅可在完全纠正并取得许可方书面确认后
+   恢复。终止不影响直接从许可方获得授权并持续合规的接收者的权利。
+4. 纠正或恢复授权不免除既往违约或侵权责任。许可方保留依法要求停止侵害、
+   赔偿损失及追究其他法律责任的权利。擅自移除署名或支付赔偿金均不产生商业授权。
+5. 授权终止后，第四条至第七条中依其性质应继续有效的约定仍然有效。另行签订的
+   商业授权协议的终止及补救依该协议处理。
 
-4. Intellectual property and third-party materials
+第六条　无担保与责任限制
 
-4.1 上海瓦维科技有限公司 owns the copyright and related intellectual property
-rights in the original Software. Developers retain the rights provided by law
-in code they independently add. No one may misrepresent the authorship or
-ownership of the original Software.
+1. 在法律允许的最大范围内，本软件按“现状”和“可用状态”提供。许可方不提供
+   任何明示或默示担保，包括适销性、特定用途适用性、不侵权、无错误或运行不中断
+   的担保。您应自行评估适用性并采取适当的数据备份措施。
+2. 在法律允许的最大范围内，许可方对因使用或无法使用本软件产生的间接、附带、
+   特殊或后果性损失，以及利润损失、数据丢失或业务中断不承担责任，无论请求
+   基于合同、侵权或其他事由，即使许可方已获悉此类损失的可能性。
+3. 上述免责和责任限制不适用于造成对方人身损害、因故意或重大过失造成对方
+   财产损失的责任，亦不适用于依法不得免除或限制的其他责任。
 
-4.2 Except as necessary to fulfill attribution obligations, this License grants
-no right to use trademarks, trade names or brands. You must not state or imply
-that the Licensor approves, warrants or endorses any modified version,
-derivative work or integrated product.
+第七条　法律适用、争议解决与文本效力
 
-4.3 Third-party dependencies and other third-party materials remain subject to
-their respective licenses. You must comply with those terms separately. This
-License neither changes those terms nor grants rights the Licensor cannot grant.
-
-5. Breach, termination and cure
-
-5.1 The free license under Section 1 terminates automatically when you breach
-any term of this License. You must immediately cease activities relying on that
-grant, stop distributing noncompliant versions and take corrective action.
-Solely to cure the breach, the Licensor permits necessary copying, modification,
-testing and delivery of compliant updates to existing recipients.
-
-5.2 For a first breach, the free license is automatically reinstated upon full
-cure if you complete the cure within 30 calendar days of becoming aware of the
-breach or receiving notice of it from the Licensor, whichever occurs first.
-Cure includes restoring required notices, license text and attribution,
-correcting noncompliant copies under your control and, if you distributed a
-noncompliant version, taking reasonable steps to notify recipients and provide
-them with a compliant version.
-
-5.3 If you fail to cure fully within that period or breach this License again,
-reinstatement requires full cure and written confirmation from the Licensor.
-Termination does not affect recipients who obtained rights directly from the
-Licensor and remain in compliance.
-
-5.4 Cure or reinstatement does not release you from liability for prior breaches
-or infringement. The Licensor reserves the right to seek cessation of
-infringement, damages and other remedies available by law. Neither unauthorized
-removal of attribution nor payment of damages grants a commercial license.
-
-5.5 Provisions of Sections 4 through 7 that by their nature should survive
-termination remain effective. A separate commercial license agreement governs
-termination and remedies under that agreement.
-
-6. Disclaimer of warranties and limitation of liability
-
-6.1 To the fullest extent permitted by law, the Software is provided "as is"
-and "as available". The Licensor disclaims all express and implied warranties,
-including merchantability, fitness for a particular purpose, non-infringement
-and error-free or uninterrupted operation. You should assess suitability and
-take appropriate steps to back up your data.
-
-6.2 To the fullest extent permitted by law, the Licensor is not liable for
-indirect, incidental, special or consequential damages, lost profits, loss of
-data or business interruption arising from use of or inability to use the
-Software, whether in contract, tort or otherwise, even if advised of the
-possibility of such losses.
-
-6.3 These exclusions and limitations do not apply to liability for personal
-injury to the other party, property loss caused to the other party intentionally
-or through gross negligence, or any other liability that cannot lawfully be
-excluded or limited.
-
-7. Governing law, dispute resolution and interpretation
-
-7.1 The laws of the People's Republic of China govern the formation, validity,
-interpretation and performance of this License and the resolution of disputes.
-
-7.2 The parties may negotiate to resolve any dispute arising out of or relating
-to this License. If negotiations fail or either party declines to negotiate,
-either party may bring suit in the people's court with jurisdiction at the
-Licensor's domicile. If the law precludes a choice of court or this choice is
-invalid, jurisdiction is determined by law. Statutory rules on court level,
-exclusive jurisdiction and centralized jurisdiction over intellectual property
-cases prevail.
-
-7.3 If any provision is invalid or unenforceable, the remaining provisions that
-can operate independently remain effective.
-
-7.4 This License is issued in Chinese and English. In the event of ambiguity
-or inconsistency between the two texts, the Chinese text prevails.
+1. 本许可证的订立、效力、解释、履行及争议解决适用中华人民共和国法律。
+2. 因本许可证引起或与之有关的争议，双方可协商解决。协商不成或任一方不愿协商
+   的，任一方可向许可方住所地有管辖权的人民法院提起诉讼。依法不得协议选择
+   管辖或本款管辖约定无效的，依法律规定确定管辖法院。法律关于级别管辖、
+   专属管辖及知识产权案件集中管辖的规定优先适用。
+3. 本许可证任一条款无效或不可执行的，不影响其他可独立适用条款的效力。
+4. 本许可证以中文和英文发布。两种文本存在歧义或不一致时，以中文文本为准。
