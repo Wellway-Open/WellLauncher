@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WellLauncher/WellLauncher.csproj" />
+    <Project Path="src/WellLauncher.Core/WellLauncher.Core.csproj" />
+    <Project Path="src/WellLauncher.Infrastructure/WellLauncher.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/WellLauncher.Tests/WellLauncher.Tests.csproj" />
+  </Folder>
+</Solution>
