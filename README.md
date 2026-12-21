@@ -1,6 +1,10 @@
 # Well Launcher（Well 启动器）
 
 <p align="center">
+  <img src="docs/assets/banner.png" width="480" alt="瓦维启动器">
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-WAL--1.0-green?style=flat-square" alt="许可证 WAL-1.0"></a>
 </p>
 

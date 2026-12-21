@@ -1,6 +1,10 @@
 # Well Launcher
 
 <p align="center">
+  <img src="docs/assets/banner.en.png" width="480" alt="WellLauncher">
+</p>
+
+<p align="center">
   <a href="LICENSE.en"><img src="https://img.shields.io/badge/license-WAL--1.0-green?style=flat-square" alt="License WAL-1.0"></a>
 </p>
 
