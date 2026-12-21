@@ -1,0 +1,18 @@
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor state and recovery files
+.vs/
+.idea/
+*.user
+*.suo
+*.swp
+*.swo
+*~
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
