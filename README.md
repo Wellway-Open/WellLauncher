@@ -14,6 +14,8 @@ Well Launcher 是上海瓦维科技有限公司的启动器项目。
 
 它帮助你在 Windows 上集中安装、更新、启动和卸载本地软件，并管理同一款软件的多个版本。
 
+如果你希望用户通过 Well Launcher 安装和更新你的软件，可以使用 [Well Packer（瓦维打包）](https://github.com/Wellway-Open/WellPacker) 制作 ZIP 安装包。
+
 ## 功能
 
 - **软件库**：按名称搜索已安装的软件，查看安装数量和运行状态，直接打开软件安装目录或启动器存储目录。

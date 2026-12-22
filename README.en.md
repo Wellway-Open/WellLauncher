@@ -14,6 +14,8 @@ Well Launcher is a launcher project by 上海瓦维科技有限公司.
 
 It lets you install, update, launch, and uninstall local Windows applications in one place and manage multiple versions of each application.
 
+To let users install and update your software through Well Launcher, use [Well Packer](https://github.com/Wellway-Open/WellPacker) to create a compatible ZIP package.
+
 ## Features
 
 - **Software library** — Search installed applications by name, see installation counts and running status, and open an installation folder or the launcher's storage folder.

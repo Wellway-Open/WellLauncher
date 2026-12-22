@@ -2,7 +2,6 @@ Well Attribution License
 Version 1.0 (WAL-1.0) | English text
 SPDX-License-Identifier: LicenseRef-WAL-1.0
 
-Well Launcher (Well 启动器)
 Copyright (c) 2026 上海瓦维科技有限公司
 
 IMPORTANT NOTICE: The free license requires attribution under Section 2, including
@@ -12,9 +11,10 @@ and cure), 6 (warranty disclaimer and limitation of liability) and 7 (governing
 law and jurisdiction) carefully.
 
 "Licensor" means 上海瓦维科技有限公司. "You" means the individual or organization
-exercising rights under this License. "Software" means the source code, compiled
-artifacts and accompanying materials of Well Launcher (Well 启动器) released by
-the Licensor under this License. Section 4 governs third-party materials.
+exercising rights under this License. "Software" means the software that the
+Licensor releases under this License with a copy of this License, including its
+source code, compiled artifacts and accompanying materials. Section 4 governs
+third-party materials.
 
 By relying on this License to exercise rights that legally require the Licensor's
 permission, you accept this License. If you disagree, do not exercise those rights
