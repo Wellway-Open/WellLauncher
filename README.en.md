@@ -12,6 +12,23 @@
 
 Well Launcher is a launcher project by 上海瓦维科技有限公司.
 
+It lets you install, update, launch, and uninstall local Windows applications in one place and manage multiple versions of each application.
+
+## Features
+
+- **Software library** — Search installed applications by name, see installation counts and running status, and open an installation folder or the launcher's storage folder.
+- **ZIP installation** — Select or drop a ZIP package with `manifest.json` at its root. Importing the same package again selects the existing installation.
+- **Package checks** — Check the Windows version, processor architecture, and launcher version, review required dependencies, and verify the file list, unpacked size, and SHA-256 hashes.
+- **Version management** — Install versions side by side and see both the default and highest installed versions. Change the default or launch another version just once.
+- **Version details** — View the publisher, version, build number, release stage, release notes, installation time, entry point, system requirements, and license.
+- **In-place updates** — Update only the selected installation. Keep existing files and folders protected by the manifest, along with local files absent from the new package.
+- **Per-version removal** — Uninstall individual versions. Removing the default makes the highest remaining version the new default.
+- **Process controls** — Start or stop an application and prevent duplicate launches. When closing the launcher, confirm whether to stop all applications it started during the session.
+- **Automatic and quick launch** — Start selected applications when Well Launcher opens or launch a group of applications with one click.
+- **Launch arguments** — Customize arguments per application or leave them blank to use the selected version's package arguments.
+- **Output and retry** — Optionally capture standard output and errors from the latest run, or enable one automatic retry after a nonzero exit.
+- **Local storage and recovery** — Save installation records and launch settings locally. If saving the records fails during an installation, update, or removal, the launcher attempts to reverse the directory changes.
+
 ## License
 
 The [Well Attribution License 1.0 (WAL-1.0)](LICENSE.en) allows you to use, copy, modify, compile and distribute the software free of charge under its terms. Commercial use, closed-source distribution and integration into commercial products are permitted without publishing source code.
