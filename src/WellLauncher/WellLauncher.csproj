@@ -11,6 +11,5 @@
   <ItemGroup>
     <Resource Include="Assets/WellLauncher.ico" />
     <ProjectReference Include="../WellLauncher.Core/WellLauncher.Core.csproj" />
-    <ProjectReference Include="../WellLauncher.Infrastructure/WellLauncher.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

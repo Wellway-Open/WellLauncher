@@ -1,0 +1,38 @@
+<Window x:Class="WellLauncher.Dialogs.VerificationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource BaseWindow}" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" SizeToContent="Height" Width="440" ShowInTaskbar="False"
+        FocusManager.FocusedElement="{Binding ElementName=CodeInput}">
+    <StackPanel Margin="24">
+        <TextBlock x:Name="Heading" FontSize="21" FontWeight="SemiBold"/>
+        <ScrollViewer x:Name="SloganPanel" MaxHeight="100" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+            <TextBlock x:Name="Slogan" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+        </ScrollViewer>
+        <Border Style="{StaticResource Panel}" Padding="18" Margin="0,18,0,0">
+            <StackPanel>
+                <Label x:Name="Prompt" Target="{Binding ElementName=CodeInput}" Padding="0"/>
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Border Background="#DFEFEB" CornerRadius="7">
+                        <TextBlock x:Name="Code" FontFamily="Consolas" FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBox Grid.Column="2" x:Name="CodeInput" Height="46" FontFamily="Consolas" FontSize="24"
+                             TextAlignment="Center" VerticalContentAlignment="Center" BorderBrush="{StaticResource Line}"
+                             InputMethod.IsInputMethodEnabled="False" TextChanged="ClearError"/>
+                </Grid>
+                <TextBlock x:Name="Error" Text="验证码不正确，请重新输入。" Foreground="#BA4040"
+                           Visibility="Collapsed" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="取消" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="Confirm" Click="Verify" IsDefault="True" Style="{StaticResource Primary}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

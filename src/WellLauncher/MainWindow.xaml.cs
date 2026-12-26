@@ -1,41 +1,34 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
-using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
-using WellLauncher.Core.Models;
-using WellLauncher.Core.Services;
-using WellLauncher.Infrastructure;
+using WellLauncher.Core.Logging;
+using WellLauncher.Core.Management;
+using WellLauncher.Core.Management.Models;
+using WellLauncher.Core.Runtime;
+using WellLauncher.Core.Settings;
 
 namespace WellLauncher;
 
 public partial class MainWindow : Window
 {
     private readonly string _root;
-    private readonly PackageFiles _files;
-    private readonly SoftwareRuntime _host;
-    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(750) };
-    private SoftwareCatalog _catalog = null!;
-    private PackageService _packages = null!;
-    private RuntimeService _runtime = null!;
-    private int _running;
+    private SoftwareManager _manager = null!;
     private bool _showOutput;
     private InstalledSoftware? SelectedSoftware => Library.SelectedValue as InstalledSoftware;
     private SoftwareInstallation? SelectedInstallation => Versions.SelectedValue as SoftwareInstallation;
 
-    public MainWindow() : this(Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WellLauncher"))
+    public MainWindow() : this(AppContext.BaseDirectory)
     {
     }
 
     public MainWindow(string root)
     {
         _root = root;
-        _files = new PackageFiles(root);
-        _host = new SoftwareRuntime(root);
+        Log = new LauncherLog(root);
+        _settingsStore = new SettingsStore(root);
+        _runtime = new SoftwareRuntime(root, Log);
         InitializeComponent();
         var area = SystemParameters.WorkArea;
         double scale = Math.Min(1, Math.Min(area.Width / Layout.Width, area.Height / Layout.Height));
@@ -44,11 +37,10 @@ public partial class MainWindow : Window
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        Log.Write("启动器", $"已启动 · PID {Environment.ProcessId}");
         try
         {
-            _catalog = new SoftwareCatalog(new SoftwareStore(_root));
-            _packages = new PackageService(_catalog, _files);
-            _runtime = new RuntimeService(_catalog, _host);
+            _manager = new SoftwareManager(_root);
             Refresh();
         }
         catch (Exception ex)
@@ -57,18 +49,16 @@ public partial class MainWindow : Window
             Close();
             return;
         }
-        _timer.Tick += OnTick;
-        _timer.Start();
-        if (_catalog.Items.Any(s => s.Settings.AutoStart))
-            RunAction("自动启动", _runtime.AutoStart);
+        LoadSettings();
+        StartRuntime();
     }
 
     private void Refresh(string? softwareId = null, string? installationId = null)
     {
         softwareId ??= SelectedSoftware?.SoftwareId;
         installationId ??= SelectedInstallation?.InstallationId;
-        var items = _catalog.Items;
-        _running = items.Count(item => _runtime.IsRunning(item.SoftwareId));
+        var items = _manager.Items;
+        _running = _runtime.RunningCount;
         Count.Text = items.Count.ToString();
         Summary.Text = $"{items.Count} 款软件    ·    {_running} 个运行中";
         var rows = items.Select(item => new
@@ -98,7 +88,7 @@ public partial class MainWindow : Window
     private void OnSearch(object sender, RoutedEventArgs e)
     {
         Placeholder.Visibility = Search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        if (_catalog != null)
+        if (_manager != null)
             Refresh();
     }
 
@@ -111,8 +101,8 @@ public partial class MainWindow : Window
         Publisher.Text = $"{current.Publisher}    ·    默认 v{current.Version}    ·    最新 v{software.LatestInstallation.Manifest.Version}";
         Description.Text = current.Description;
         Description.ToolTip = current.Description;
-        bool running = _runtime.IsRunning(software.SoftwareId);
-        var active = running ? _host.LastInstallation(software.SoftwareId) : null;
+        var active = _runtime.RunningInstallation(software.SoftwareId);
+        bool running = active != null;
         RunStatus.Text = running ? "运行中" : "未运行";
         RunButton.Content = running ? "停止运行" : "启动所选版本";
         RunButton.Background = running ? Brushes.Firebrick : (Brush)FindResource("Accent");
@@ -136,8 +126,8 @@ public partial class MainWindow : Window
             return;
         Versions.ScrollIntoView(Versions.SelectedItem);
         DefaultButton.IsEnabled = software.DefaultInstallationId != installation.InstallationId;
-        UpdateButton.IsEnabled = RemoveButton.IsEnabled = !_runtime.IsRunning(software.SoftwareId) ||
-            _host.LastInstallation(software.SoftwareId)?.InstallationId != installation.InstallationId;
+        UpdateButton.IsEnabled = RemoveButton.IsEnabled =
+            _runtime.RunningInstallation(software.SoftwareId)?.InstallationId != installation.InstallationId;
         ShowDetails();
     }
 
@@ -149,7 +139,7 @@ public partial class MainWindow : Window
         OutputTab.Background = _showOutput ? (Brush)FindResource("Line") : Brushes.Transparent;
         if (_showOutput)
         {
-            string output = _host.GetOutput(item.Manifest.SoftwareId);
+            string output = _runtime.GetOutput(item.Manifest.SoftwareId);
             if (output.Length == 0)
                 output = "暂无运行记录。可在启动设置中启用输出记录，重新启动软件后生效。";
             if (Details.Text != output)
@@ -174,80 +164,21 @@ public partial class MainWindow : Window
     private void ShowInfo(object sender, RoutedEventArgs e) { _showOutput = false; ShowDetails(); }
     private void ShowOutput(object sender, RoutedEventArgs e) { _showOutput = true; ShowDetails(); }
 
-    private void OnTick(object? sender, EventArgs e)
-    {
-        if (Busy.IsVisible)
-            return;
-        if (_running != _catalog.Items.Count(item => _runtime.IsRunning(item.SoftwareId)))
-            Refresh();
-        if (_showOutput && SelectedSoftware != null)
-            ShowDetails();
-    }
-
     private void RunAction(string action, Action execute)
     {
         try
         {
             execute();
             Status.Text = $"{action}完成";
+            Log.Write("操作", Status.Text);
         }
         catch (Exception ex) { ShowError(action + "失败", ex); }
         Refresh();
     }
 
-    private void StartStop(object sender, RoutedEventArgs e)
-    {
-        if (SelectedSoftware is not { } software || SelectedInstallation is not { } item)
-            return;
-        if (_runtime.IsRunning(software.SoftwareId))
-            RunAction("停止", () => _runtime.Stop(software.SoftwareId));
-        else
-            RunAction("启动", () => _runtime.Start(software.SoftwareId, item.InstallationId));
-    }
-
-    private void QuickStart(object sender, RoutedEventArgs e)
-    {
-        if (!_catalog.Items.Any(s => s.Settings.QuickStart))
-        {
-            MessageBox.Show(this, "请先在软件的启动设置中勾选“加入快捷启动”。", "快捷启动");
-            return;
-        }
-        RunAction("快捷启动", _runtime.QuickStart);
-    }
-
-    private void Settings(object sender, RoutedEventArgs e)
-    {
-        if (SelectedSoftware is not { } software)
-            return;
-        var dialog = new SettingsWindow(software) { Owner = this };
-        if (dialog.ShowDialog() == true)
-            RunAction("保存设置", () => _catalog.SetSettings(software.SoftwareId, dialog.Settings));
-    }
-
-    private void SetDefault(object sender, RoutedEventArgs e)
-    {
-        if (SelectedInstallation is { } item)
-            RunAction("设置默认版本", () => _catalog.SetDefault(item.Manifest.SoftwareId, item.InstallationId));
-    }
-
-    private void OpenStorage(object sender, RoutedEventArgs e) =>
-        RunAction("打开存储目录", () => OpenDirectory(Directory.CreateDirectory(_root).FullName));
-
-    private void OpenInstallation(object sender, RoutedEventArgs e)
-    {
-        if (SelectedInstallation is { } item)
-            RunAction("打开安装目录", () => OpenDirectory(item.InstallDirectory));
-    }
-
-    private static void OpenDirectory(string path)
-    {
-        if (!Directory.Exists(path))
-            throw new DirectoryNotFoundException(path);
-        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true })?.Dispose();
-    }
-
     private void ShowError(string title, Exception error)
     {
+        Log.Write("错误", $"{title} · {error.GetType().Name}");
         Status.Text = title;
         MessageBox.Show(this, error.Message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
     }
@@ -263,27 +194,15 @@ public partial class MainWindow : Window
 
     private void OnClosing(object? sender, CancelEventArgs e)
     {
-        if (Busy.IsVisible)
-        {
-            e.Cancel = true;
-            return;
-        }
-        if (_catalog != null && _catalog.Items.Any(s => _host.IsRunning(s.SoftwareId)))
-        {
-            if (MessageBox.Show(this, "退出将停止本次启动的所有软件。请先保存工作，是否继续？",
-                    "退出 Well Launcher", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
-            {
-                e.Cancel = true;
-                return;
-            }
-            try { _runtime.StopAll(); }
-            catch (Exception ex)
-            {
-                e.Cancel = true;
-                ShowError("停止软件失败", ex);
-                return;
-            }
-        }
-        _timer.Stop();
+        Log.Write("启动器", "请求退出");
+        e.Cancel = Busy.IsVisible || !VerifyExit() || !StopRuntime();
+        if (e.Cancel)
+            Log.Write("启动器", "已取消退出");
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        Log.Write("启动器", $"已退出 · PID {Environment.ProcessId}");
+        base.OnClosed(e);
     }
 }
