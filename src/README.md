@@ -48,4 +48,4 @@ $env:ISCC_PATH = 'D:\Tools\Inno Setup 7\ISCC.exe'
 
 也可以直接用 Inno Setup 打开 [installer/WellLauncher.iss](../installer/WellLauncher.iss) 并编译。两种方式都会读取已发布的 `WellLauncher.exe` 的 `ProductVersion`，生成 `artifacts\installer\WellLauncher-<版本号>-win-x64-Setup.exe`。
 
-安装程序默认安装到当前用户可写的程序目录，允许更改路径，提供开始菜单快捷方式和可选的桌面快捷方式。安装包包含运行时和两份许可证，排除调试符号、个人设置、安装记录、软件库和日志。
+安装程序要求管理员权限，默认使用运行安装程序的账户的个人程序目录，允许更改路径。启动器需要在安装目录内写入设置、日志和软件包。安装程序提供开始菜单快捷方式和可选的桌面快捷方式，包含运行时和两份许可证，排除调试符号、个人设置、安装记录、软件库和日志。
